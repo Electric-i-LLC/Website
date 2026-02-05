@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-6">
+            <!-- Product images -->
+            <img src="https://dummyimage.com/600x400/000/fff" class="img-fluid" alt="Product image">
+            <div class="row mt-2">
+                <div class="col-3">
+                    <img src="https://dummyimage.com/600x400/000/eee" class="img-fluid" alt="Product image">
+                </div>
+                <div class="col-3">
+                    <img src="https://dummyimage.com/600x400/000/aaa" class="img-fluid" alt="Product image">
+                </div>
+                <div class="col-3">
+                    <img src="https://dummyimage.com/600x400/000/bbb" class="img-fluid" alt="Product image">
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <!-- Product information -->
+            <h1 class="mb-3">Product Title</h1>
+            <p class="text-muted mb-2">Category: Electronics</p>
+            <p class="text-muted mb-2">Condition: <span class="badge bg-success">Refurbished</span></p>
+            <h2 class="mb-3">$299.99</h2>
+            <p class="text-muted mb-3">Stock: <span class="text-success">In stock</span></p>
+            <button class="btn btn-primary">Add to cart</button>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-12">
+            <!-- Product description -->
+            <h2>Description</h2>
+            <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-12">
+            <!-- Refund policy -->
+            <h2>Refund Policy</h2>
+            <p class="text-muted">We offer a 30-day money-back guarantee. If you're not satisfied with your purchase, you can return it for a full refund.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,303 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+
+{% if messages %}
+<div class="alert alert-success">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Header Section -->
+<section class="bg-light py-5 text-center">
+    <div class="container">
+        <h1 class="display-5">Get a Website Design Quote</h1>
+        <p class="lead">Tell us what you need &mdash; whether you're an individual or a business, we'll help you get started.</p>
+    </div>
+</section>
+
+<!-- Form Tabs -->
+<!-- Form Tabs -->
+<section class="container my-5">
+    <ul class="nav nav-tabs" id="quoteTabs" role="tablist">
+        <!-- Individual Tab -->
+        <li class="nav-item" role="presentation">
+            <label for="individual" class="nav-link active" onclick="switchTab('individual-tab')">Individual</label>
+            <input type="radio" id="individual" name="tab" class="d-none" checked>
+        </li>
+        <!-- Business Tab -->
+        <li class="nav-item" role="presentation">
+            <label for="business" class="nav-link" onclick="switchTab('business-tab')">Business</label>
+            <input type="radio" id="business" name="tab" class="d-none">
+        </li>
+    </ul>
+
+    <div class="tab-content border p-4" id="quoteTabContent">
+        <!-- Individual Tab Content -->
+        <div class="tab-pane fade show active" id="individual-tab" role="tabpanel">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="inquiry_type" value="individual">  <!-- Hidden field for inquiry type -->
+                <div class="mb-3">
+                    <label for="id_full_name" class="form-label">Full Name</label>
+                    <input type="text" name="full_name" id="id_full_name" class="form-control" value="{{ form.full_name.value|default:'' }}" placeholder="Ricky Janoher">
+
+                    {% if form.full_name.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.full_name.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_email" class="form-label">Email address</label>
+                    <input type="text" name="email" id="id_email" class="form-control" value="{{ form.email.value|default:'' }}" placeholder="email@janoher.com">
+
+                    {% if form.email.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.email.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_project_details" class="form-label">What do you need?</label>
+                    <textarea name="project_details" id="id_project_details" rows="4" class="form-control" placeholder="">{{ form.project_details.value|default:'' }}</textarea>
+
+                    {% if form.project_details.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.project_details.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_estimated_budget" class="form-label">Estimated Budget</label>
+                    <input type="text" name="estimated_budget" id="id_estimated_budget" class="form-control" value="{{ form.estimated_budget.value|default:'' }}" placeholder="$500 - $3500">
+
+                    {% if form.estimated_budget.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.estimated_budget.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-primary">Get a Quote</button>
+            </form>
+        </div>
+
+        <!-- Business Tab -->
+        <div class="tab-pane fade" id="business-tab" role="tabpanel">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="inquiry_type" value="business">  <!-- Hidden field for inquiry type -->
+                <div class="mb-3">
+                    <label for="id_business_name" class="form-label">Business Name</label>
+                    <input type="text" name="business_name" id="id_business_name" class="form-control" value="{{ form.business_name.value|default:'' }}" placeholder="Electric-i, LLC">
+
+                    {% if form.business_name.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.business_name.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_full_name" class="form-label">Full Name</label>
+                    <input type="text" name="full_name" id="id_full_name" class="form-control" value="{{ form.full_name.value|default:'' }}" placeholder="Richard Janoher">
+
+                    {% if form.full_name.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.full_name.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_email" class="form-label">Email address</label>
+                    <input type="text" name="email" id="id_email" class="form-control" value="{{ form.email.value|default:'' }}" placeholder="email@electric-i.org">
+
+                    {% if form.email.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.email.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_project_details" class="form-label">What do you need?</label>
+                    <textarea name="project_details" id="id_project_details" rows="4" class="form-control" placeholder="">{{ form.project_details.value|default:'' }}</textarea>
+
+                    {% if form.project_details.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.project_details.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_estimated_budget" class="form-label">Estimated Budget</label>
+                    <input type="text" name="estimated_budget" id="id_estimated_budget" class="form-control" value="{{ form.estimated_budget.value|default:'' }}" placeholder="$1500 - $9000">
+
+                    {% if form.estimated_budget.errors %}
+                    <ul class="text-danger">
+                        {% for error in form.estimated_budget.errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-success">Request a Quote</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Featurettes Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Website Development</h2>
+
+        <!-- Featurette 1 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-7">
+                <h3 class="featurette-heading">Custom Designs That Fit You</h3>
+                <p class="lead">Every website is tailored to your brand and audience &mdash; no templates, just thoughtful design built from scratch.</p>
+            </div>
+            <div class="col-md-5">
+                <!-- Replace with static image -->
+                <img src="{% static 'img/website-code.png' %}" class="img-fluid rounded" alt="Custom code design" width="500" height="300">
+            </div>
+        </div>
+
+        <!-- Featurette 2 -->
+        <div class="row align-items-center mb-5 flex-md-row-reverse">
+            <div class="col-md-7">
+                <h3 class="featurette-heading">Fast, Mobile-First Performance</h3>
+                <p class="lead">Your site will load quickly and look great on phones, tablets, and desktops &mdash; optimized for every device.</p>
+            </div>
+            <div class="col-md-5">
+                <!-- Force image size to 500x300 -->
+                <img src="{% static 'img/mobile-first.png' %}" class="img-fluid rounded" alt="Mobile performance" width="500" height="300">
+            </div>
+        </div>
+
+        <!-- Featurette 3 -->
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h3 class="featurette-heading">Negotiable Pricing</h3>
+                <p class="lead">We offer extended monthly payments &mdash; helping your site start-up with little expenses upfront.</p>
+            </div>
+            <div class="col-md-5">
+                <img src="{% static 'img/negotiation.png' %}" class="img-fluid rounded" alt="Custom code design" width="500" height="300">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Portfolio Section -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-4">Websites We've Built</h2>
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <!-- Use img-fluid for responsiveness and object-fit to handle resizing -->
+                    <img src="{% static 'img/alchemy_cottage.jpeg' %}" class="card-img-top img-fluid" alt="Alchemy Cottage">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Alchemy Cottage</h5>
+                        <p class="card-text">A sleek recipes website for a freelance food cottage business.</p>
+                        <a href="https://alchemycottage.com" target="_blank" class="btn btn-primary mt-auto">View Site</a>
+                        <a href="https://gitlab.com/alchemycottage-group/website" target="_blank" class="btn btn-secondary mt-2">Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="{% static 'img/leonor_amor.jpeg' %}" class="card-img-top img-fluid" alt="Leonor Amor">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Leonor Amor</h5>
+                        <p class="card-text">A modern event-planning site for a small local business.</p>
+                        <a href="https://leonoramor.com" target="_blank" class="btn btn-primary mt-auto">View Site</a>
+                        <a href="https://gitlab.com/leonoramor-llc/website" target="_blank" class="btn btn-secondary mt-2">Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-sm-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="{% static 'img/monero_market.png' %}" class="card-img-top img-fluid" alt="Moneroj Market">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Monero Market</h5>
+                        <p class="card-text">A discontinued e-commerce business that incorporated custodial XMR wallets and payments.</p>
+                        <a href="https://moneromarket.org" target="_blank" class="btn btn-primary mt-auto">View Site</a>
+                        <a href="https://github.com/Janoher/MoneroMarket" target="_blank" class="btn btn-secondary mt-2">Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- Optional: Gallery Section (Your CSS supports this) -->
+<section class="gallery-slider mt-5">
+    <div class="gallery-slide-track">
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/c.jpg' %}" alt="C"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/python.png' %}" alt="Python"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/flask.jpg' %}" alt="Flask"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/django.png' %}" alt="Django"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/nodejs.png' %}" alt="NodeJS"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/postgresql.png' %}" alt="PostgreSQL"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/mariadb-mysql.png' %}" alt="MariaDB/MySQL"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/wordpress.jpg' %}" alt="Wordpress.org"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/nginx.png' %}" alt="Nginx"></a></div>
+        <!-- Duplicate for looping effect -->
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/c.jpg' %}" alt="C"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/python.png' %}" alt="Python"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/flask.jpg' %}" alt="Flask"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/django.png' %}" alt="Django"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/nodejs.png' %}" alt="NodeJS"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/postgresql.png' %}" alt="PostgreSQL"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/mariadb-mysql.png' %}" alt="MariaDB/MySQL"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/wordpress.jpg' %}" alt="Wordpress.org"></a></div>
+        <div class="gallery-slide"><a href="#"><img src="{% static 'img/scroll/nginx.png' %}" alt="Nginx"></a></div>
+    </div>
+</section>
+
+<script>
+    function switchTab(tabId) {
+        // Remove active class from all tabs
+        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('show', 'active'));
+
+        // Add active class to selected tab
+        event.target.classList.add('active');
+        document.getElementById(tabId).classList.add('show', 'active');
+    }
+</script>
+
+
+{% endblock content %}
