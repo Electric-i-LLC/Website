@@ -1,0 +1,73 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+
+
+<div class="container mt-3">
+    <h1>Shopping Cart</h1>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Condition</th>
+                <th>Update</th>
+                <th>Delete</th>
+                <th>Note</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <img src="https://dummyimage.com/100x100/000/fff" class="img-fluid" alt="Product image">
+                    Product Title
+                </td>
+                <td>
+                    <input type="number" class="form-control" value="2">
+                </td>
+                <td>$299.99</td>
+                <td>Refurbished</td>
+                <td>
+                    <button class="btn btn-primary">Update</button>
+                </td>
+                <td>
+                    <button class="btn btn-danger">Delete</button>
+                </td>
+                <td>
+                    <input type="text" class="form-control" placeholder="Optional note">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="https://dummyimage.com/100x100/000/fff" class="img-fluid" alt="Product image">
+                    Another Product Title
+                </td>
+                <td>
+                    <input type="number" class="form-control" value="1">
+                </td>
+                <td>$199.99</td>
+                <td>Pre-owned</td>
+                <td>
+                    <button class="btn btn-primary">Update</button>
+                </td>
+                <td>
+                    <button class="btn btn-danger">Delete</button>
+                </td>
+                <td>
+                    <input type="text" class="form-control" placeholder="Optional note">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="row">
+        <div class="col-md-6 offset-md-6">
+            <h2>Subtotal: $599.97</h2>
+            <h2>Total Items</h2>
+            <h2>Total Amount: $599.97</h2>
+            <button class="btn btn-success">Checkout</button>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

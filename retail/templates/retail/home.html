@@ -1,0 +1,172 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <!-- Search bar -->
+    <div class="row">
+        <div class="col-12">
+            <form class="d-flex mb-3">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Category list on mobile -->
+        <div class="col-12 d-lg-none mb-3">
+            <h5>Categories</h5>
+            <ul class="list-group">
+                <li class="list-group-item"><a href="#">Category 1</a></li>
+                <li class="list-group-item"><a href="#">Category 2</a></li>
+                <li class="list-group-item"><a href="#">Category 3</a></li>
+                <li class="list-group-item"><a href="#">Category 4</a></li>
+                <li class="list-group-item"><a href="#">Category 5</a></li>
+                <li class="list-group-item"><a href="#">Category 6</a></li>
+            </ul>
+        </div>
+        <!-- Product cards and category list on desktop -->
+        <div class="col-lg-3 d-none d-lg-block">
+            <!-- Category list on desktop -->
+            <h5>Categories</h5>
+            <ul class="list-group">
+                <li class="list-group-item"><a href="#">Category 1</a></li>
+                <li class="list-group-item"><a href="#">Category 2</a></li>
+                <li class="list-group-item"><a href="#">Category 3</a></li>
+                <li class="list-group-item"><a href="#">Category 4</a></li>
+                <li class="list-group-item"><a href="#">Category 5</a></li>
+                <li class="list-group-item"><a href="#">Category 6</a></li>
+            </ul>
+        </div>
+        <div class="col-lg-9">
+            <!-- Product cards -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <a href="{% url 'retail-product' %}" class="text-primary"><h5 class="card-title">Product 1</h5></a>
+                            <p class="card-text">This is a description of product 1.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 2</h5>
+                            <p class="card-text">This is a description of product 2.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 3</h5>
+                            <p class="card-text">This is a description of product 3.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 1</h5>
+                            <p class="card-text">This is a description of product 1.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 2</h5>
+                            <p class="card-text">This is a description of product 2.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 3</h5>
+                            <p class="card-text">This is a description of product 3.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 1</h5>
+                            <p class="card-text">This is a description of product 1.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 2</h5>
+                            <p class="card-text">This is a description of product 2.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Product 3</h5>
+                            <p class="card-text">This is a description of product 3.</p>
+                            <button class="btn btn-primary">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container-fluid p-0">
+    <div class="bg-dark text-white p-5 text-center text-lg-start hero">
+        <div class="container">
+            <h1 class="display-4">Custom Order</h1>
+            <p class="lead">Have a specific design in mind? Let us bring it to life!</p>
+            <form>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Your Name">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="your@email.com">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Describe Your Custom Order</label>
+                    <textarea class="form-control" id="description" rows="5" placeholder="Tell us about your custom order..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Your Custom Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}

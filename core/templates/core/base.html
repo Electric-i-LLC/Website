@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE HTML>
+<html>
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <meta name="author" content="Janoher">
+    <link rel="icon" href="{% static 'img/logo.jpeg' %}">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}" />
+
+    {% if title %}
+    <title>Electric-i {{title}}</title>
+    {% else %}
+    <title>Electric-i</title>
+    {% endif %}
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-md navbar-light bg-light">
+        <a class="navbar-brand" href="{% url 'software-home' %}">Electric - i</a>
+        <div class="ms-auto d-flex align-items-center">
+            <a href="#" class="me-2">
+
+            </a>
+            <label for="nav-toggle" class="navbar-toggler">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+        </div>
+        <input type="checkbox" id="nav-toggle" class="d-none">
+        <div class="navbar-collapse">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'software-home' %}">Software</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+
+    {% block content %}
+    {% endblock %}
+
+
+
+    <footer class="bg-light text-center text-lg-start mt-0">
+        <div class="container p-4">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">About Us</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="{% url 'software-terms_of_service' %}" class="text-dark">Terms of Service</a></li>
+                        <li><a href="{% url 'software-privacy_policy' %}" class="text-dark">Privacy Policy</a></li>
+                        <li><a href="https://gitlab.com/electric-i-llc/website" target="_blank" class="text-dark">Source Code</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Services</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="https://repo.electric-i.org" target="_blank" class="text-dark">Repository</a></li>
+                        <li><a href="https://xmr.electric-i.org" target="_blank" class="text-dark">Monero Node</a></li>
+                        <li><a href="https://tor.electric-i.org" target="_blank" class="text-dark">Tor Relay</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Contact Us</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="mailto:electric-i@tutanota.com" class="text-dark">Email</a></li>
+                        <li><a href="tel:+17722614041" class="text-dark">Phone</a></li>
+                        <li><a href="https://maps.app.goo.gl/5D2iDqw2J9dN1h299" target="_blank" class="text-dark">Address</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase">Follow Us</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="https://www.facebook.com/share/1Bsh5J69qd/?mibextid=wwXIfr" target="_blank" class="text-dark">Facebook</a></li>
+                        <li><a href="https://www.youtube.com/@electric-i" target="_blank" class="text-dark">YouTube</a></li>
+                        <li><a href="https://odysee.com/@Electric-i" target="_blank" class="text-dark">LBRY</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3 bg-light">
+            <span>&copy; 2025 Electric-i, LLC. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+</body>
+</html>
